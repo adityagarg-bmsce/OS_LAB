@@ -4,10 +4,8 @@
 #define FRAMES 3
 #define PAGES 12
 
-// Hardcoded reference string
 int reference_string[PAGES] = {7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3};
 
-// Utility function to check if a page is in frames
 bool isInFrames(int frames[], int page) {
     for (int i = 0; i < FRAMES; i++) {
         if (frames[i] == page) return true;
@@ -15,7 +13,6 @@ bool isInFrames(int frames[], int page) {
     return false;
 }
 
-// FIFO Page Replacement
 void fifo() {
     int frames[FRAMES];
     for (int i = 0; i < FRAMES; i++) frames[i] = -1;
@@ -40,7 +37,6 @@ void fifo() {
     printf("Total Page Faults (FIFO): %d\n", page_faults);
 }
 
-// LRU Page Replacement
 void lru() {
     int frames[FRAMES];
     int last_used[FRAMES];
@@ -77,7 +73,6 @@ void lru() {
     printf("Total Page Faults (LRU): %d\n", page_faults);
 }
 
-// Optimal Page Replacement
 void optimal() {
     int frames[FRAMES];
     for (int i = 0; i < FRAMES; i++) frames[i] = -1;
